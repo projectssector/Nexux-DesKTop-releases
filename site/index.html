@@ -14,52 +14,191 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexux DesKTop","operatingSystem":"Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://nexux-desktop.pages.dev/desktop.png"}</script>
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b0b0d;--lime:#ecff57;--line:#2a2a2e;--mute:#b9bbc0}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,"Segoe UI",sans-serif;background:#16171b;color:#e8eaed}
-main{max-width:960px;margin:0 auto;padding:40px 20px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
-h2{margin:56px 0 12px}
-a{color:#a8c7fa}
-img{display:block;max-width:100%;height:auto;border-radius:12px;margin:24px 0}
-.button{display:inline-block;background:#a8c7fa;color:#062e6f;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none}
-pre{background:#23252b;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
-.small{color:#bdc1c6;font-size:15px}
-footer{margin-top:56px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:17px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.4vw,54px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:110px 0}
+.tag{margin:0 0 14px}
+.tag::before{content:"✱ ";color:var(--lime)}
+.pill{display:inline-block;background:var(--lime);color:#000;padding:15px 32px;border-radius:99px;text-decoration:none;font-size:19px;transition:transform .25s,box-shadow .25s}
+.pill:hover,.pill:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 34px #ecff5755}
+.pill.ghost{background:transparent;color:#fff;border:1px solid #555}
+
+header{position:sticky;top:0;z-index:9;background:#0b0b0dd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{font-size:30px;text-decoration:none}
+nav a{margin-left:42px;text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 2px no-repeat;transition:background-size .3s;padding-bottom:4px}
+nav a:hover,nav a:focus-visible{background-size:100% 2px}
+
+.hero{position:relative;background:var(--bg);text-align:center;padding:90px 0 100px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff26 1px,transparent 1.5px) 0 0/34px 34px;-webkit-mask:radial-gradient(75% 70% at 60% 45%,#000,transparent);mask:radial-gradient(75% 70% at 60% 45%,#000,transparent);animation:drift 12s linear infinite}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(42px,7.4vw,104px);max-width:980px;margin:0 auto}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.hero p{max-width:600px;margin:24px auto 34px;font-size:clamp(18px,2vw,23px);line-height:1.4;animation:rise .9s .7s both}
+.cta{animation:rise .9s .85s both}
+.select{display:inline-block;position:relative;border:1px solid var(--lime);padding:14px 40px;font-size:40px;rotate:-14deg;margin-bottom:54px;animation:pop .8s both,float 6s ease-in-out infinite}
+.select i{position:absolute;width:12px;height:12px;border:1px solid var(--lime);border-radius:50%;background:var(--bg)}
+.select i:nth-child(1){left:-6px;top:-6px}.select i:nth-child(2){right:-6px;top:-6px}.select i:nth-child(3){left:-6px;bottom:-6px}.select i:nth-child(4){right:-6px;bottom:-6px}
+.shot{margin:70px auto 0;max-width:920px;background:#fff;padding:10px;border-radius:26px;rotate:-2.5deg;animation:rise 1.1s 1s both;transition:rotate .6s,scale .6s}
+.shot:hover{rotate:0deg;scale:1.02}
+img{display:block;width:100%;height:auto;border-radius:18px}
+
+.statement{font-size:clamp(28px,3.9vw,52px);line-height:1.4;text-align:center;max-width:1100px;margin:0 auto;padding:0 24px}
+.statement img{display:inline-block;width:2.3em;height:.95em;object-fit:cover;object-position:8% 20%;border-radius:99px;vertical-align:-.12em;animation:pan 5s ease-in-out infinite alternate}
+.js .statement span{opacity:.16;transition:opacity .3s}
+.js .statement span.on{opacity:1}
+
+.split{display:grid;grid-template-columns:1fr 1.7fr;gap:40px;align-items:start}
+.side{position:sticky;top:130px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:42px 36px;background:linear-gradient(115deg,#0c0c0e 45%,#35363a 75%,#0c0c0e) 0 0/220% 100%;transition:background-position .7s,translate .35s,border-color .35s}
+.card:hover{background-position:100% 0;translate:0 -8px;border-color:var(--lime)}
+.card svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.6;transition:stroke .3s,rotate .5s}
+.card:hover svg{stroke:var(--lime);rotate:8deg}
+.card h3{font-size:27px;margin:24px 0 10px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.badge{display:block;width:150px;height:150px;margin-top:50px;position:relative}
+.badge svg{width:100%;height:100%;animation:spin 14s linear infinite;fill:#fff;font-size:13px;letter-spacing:3px}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-weight:400;transition:color .3s,scale .3s}
+.badge:hover b{color:var(--lime);scale:1.3}
+
+.center{text-align:center;margin-bottom:56px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#09090a}
+figure .view{overflow:hidden}
+figure img{border-radius:0;transition:scale .7s,filter .5s;filter:brightness(.82)}
+figure:hover img{scale:1.07;filter:none}
+figcaption{padding:26px 30px;display:flex;gap:16px;justify-content:space-between;align-items:center;font-size:20px}
+figcaption small{background:var(--lime);color:#000;border-radius:99px;padding:3px 14px;font-size:14px;white-space:nowrap}
+
+.marquee{overflow:hidden;white-space:nowrap;font-size:clamp(48px,8vw,116px);line-height:1.2;padding:40px 0}
+.marquee div{display:inline-block;animation:slide 24s linear infinite}
+.marquee b{font-weight:400;color:var(--lime);margin:0 .4em}
+
+.panel{background:#18181a;border-radius:44px;padding:64px clamp(22px,5vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.panel h2{font-size:clamp(46px,6.6vw,96px);text-transform:uppercase}
+.panel h2 em{font-style:normal;color:var(--lime)}
+pre{background:#262628;padding:18px;border-radius:18px;white-space:pre-wrap;word-break:break-all;font-size:14px}
+button{font:inherit;font-size:15px;cursor:pointer;background:var(--lime);border:0;border-radius:99px;padding:8px 22px;color:#000}
+.small{color:var(--mute);font-size:15px}
+footer{padding:36px 0 50px;color:var(--mute);font-size:15px;text-align:center}
+
+.js .reveal{opacity:0;translate:0 60px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1),background-position .7s,border-color .35s}
+.js .reveal.in{opacity:1;translate:0 0}
+.js .card.reveal.in:hover{translate:0 -8px}
+
+@keyframes rise{from{opacity:0;transform:translateY(46px)}}
+@keyframes pop{from{opacity:0;scale:.5}}
+@keyframes float{50%{translate:0 -16px}}
+@keyframes drift{to{background-position:34px 34px}}
+@keyframes pan{to{object-position:45% 80%}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes slide{to{translate:-50% 0}}
+
+@media(max-width:860px){
+  nav{display:none}
+  section{padding:70px 0}
+  .split,.cards,.work,.panel{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:0 0}
+  .js .statement span{opacity:1}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Free desktop organizer for Windows and Linux</h1>
-<p>Nexux DesKTop puts your desktop icons into see-through boxes and sorts new files into them for you.</p>
-<p><a class="button" href="#download">Download free</a></p>
-<img src="demo.gif" width="960" height="540" alt="A new file sorting itself into a box, a box rolling up and down, and searching inside a box">
+<header><div class="wrap">
+  <a class="logo" href="#top">NEXUX.</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#features">Features</a><a href="#action">In action</a><a href="#download">Download</a></nav>
+</div></header>
 
-<h2>Organize desktop icons into boxes</h2>
-<ul>
-<li><b>Sorts itself:</b> folders, programs, documents and media each get a box. You can drag anything where you want it.</li>
-<li><b>Roll up and search:</b> fold a box to its title bar, or filter its icons by name.</li>
-<li><b>Folder portals:</b> show any folder as a box on your desktop.</li>
-<li><b>Sticky notes:</b> keep them on the desktop or pinned above other windows.</li>
-<li><b>Windows extras:</b> clock and calendar widgets, private boxes behind a password, and double-click to hide everything.</li>
-</ul>
-<img src="desktop.png" width="1280" height="720" loading="lazy" alt="Nexux DesKTop boxes for folders, programs, documents and media, with a sticky note, calendar and clock">
-<img src="search.png" width="1280" height="720" loading="lazy" alt="Searching inside the Documents box">
-<p class="small">Pictures show the Windows version with sample files.</p>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="select" aria-hidden="true">DesKTop<i></i><i></i><i></i><i></i></div>
+  <h1 aria-label="Free desktop organizer for Windows and Linux"><span style="--i:0">Free</span> <span style="--i:1">desktop</span> <span style="--i:2">organizer</span> <span style="--i:3">for</span> <span style="--i:4">Windows</span> <span style="--i:5">and</span> <span style="--i:6">Linux</span></h1>
+  <p>Nexux DesKTop puts your icons into see-through boxes and sorts new files into them for you.</p>
+  <div class="cta"><a class="pill" href="#download">Get Started</a></div>
+  <div class="shot"><img src="demo.gif" width="960" height="540" alt="A new file sorting itself into a box, a box rolling up and down, and searching inside a box"></div>
+</div></div>
 
-<h2 id="download">Download for Windows</h2>
-<p><a class="button" href="https://github.com/projectssector/Nexux-DesKTop-releases/releases/latest/download/NexuxDesktop-Setup-0.6.0.exe">Download for Windows (64 MB)</a></p>
-<p class="small">Version 0.6.0 for 64-bit Windows 10 and 11. No admin rights or .NET needed. The installer is not code-signed yet, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+<section id="about">
+  <p class="statement" id="statement">Stop hunting across a messy desktop. Nexux DesKTop sorts folders, programs, documents and <img src="desktop.png" alt=""> media into tidy boxes, and your files stay exactly where they are.</p>
+</section>
 
-<h2>Install on Linux (beta)</h2>
-<p>For Ubuntu, Mint, Kali, Debian, Arch and Fedora on x86_64. Paste into a terminal:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-DesKTop-releases/main/install.sh | sudo sh</code></pre>
-<p class="small">The Linux beta has boxes, sorting, folder portals, plain-text notes and a tray icon. It has no widgets, search, drag and drop or private boxes, and it does not hide your desktop's own icons. It needs X11 or XWayland. To remove it, add <code>-s -- --uninstall</code> after <code>sudo sh</code>.</p>
+<section id="features"><div class="wrap split">
+  <div class="side reveal">
+    <p class="tag">What it does</p>
+    <h2>Organize desktop icons into boxes</h2>
+    <a class="badge" href="#download" aria-label="Download free">
+      <svg viewBox="0 0 150 150" aria-hidden="true"><path id="ring" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" fill="none"/><text><textPath href="#ring" textLength="360">DOWNLOAD FREE ✱ DOWNLOAD FREE ✱</textPath></text></svg>
+      <b aria-hidden="true">↗</b>
+    </a>
+  </div>
+  <div class="cards">
+    <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h11v11H3zM7 7h11v11H7zM11 11h10v10H11z"/></svg><h3>Sorts itself</h3><p>Folders, programs, documents and media each get a box. Drag anything where you want it.</p></article>
+    <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><h3>Roll up and search</h3><p>Fold a box to its title bar, or filter its icons by name.</p></article>
+    <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11l-5 5H4zM15 20v-5h5M8 9h8M8 12h5"/></svg><h3>Sticky notes</h3><p>Keep them on the desktop or pinned above other windows.</p></article>
+    <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg><h3>Folder portals</h3><p>Show any folder as a box right on your desktop.</p></article>
+  </div>
+</div></section>
 
-<h2>Looking for a Fences alternative?</h2>
-<p>If you want Stardock Fences or iTop Easy Desktop style boxes without paying, Nexux DesKTop is a free option. Sorting only changes where icons are shown: your files stay where they are.</p>
+<section id="action"><div class="wrap">
+  <div class="center reveal"><p class="tag">See it in action</p><h2>A calmer desktop,<br>with everything in reach</h2></div>
+  <div class="work">
+    <figure class="reveal"><div class="view"><img src="desktop.png" width="1280" height="720" loading="lazy" alt="Boxes for folders, programs, documents and media, with a sticky note, calendar and clock"></div><figcaption>Boxes, notes and widgets <small>Windows</small></figcaption></figure>
+    <figure class="reveal"><div class="view"><img src="search.png" width="1280" height="720" loading="lazy" alt="Searching inside the Documents box"></div><figcaption>Search inside any box <small>Windows</small></figcaption></figure>
+  </div>
+  <p class="small center reveal">Sample files shown. Windows also has private boxes behind a password and double-click to hide everything.<br>Looking for a free Fences alternative? This is one.</p>
+</div></section>
 
-<footer class="small"><a href="https://github.com/projectssector/Nexux-DesKTop-releases">Releases and problem reports</a></footer>
+<div class="marquee" aria-hidden="true"><div>WINDOWS<b>✱</b>UBUNTU<b>✱</b>MINT<b>✱</b>KALI<b>✱</b>DEBIAN<b>✱</b>ARCH<b>✱</b>FEDORA<b>✱</b></div><div>WINDOWS<b>✱</b>UBUNTU<b>✱</b>MINT<b>✱</b>KALI<b>✱</b>DEBIAN<b>✱</b>ARCH<b>✱</b>FEDORA<b>✱</b></div></div>
+
+<section id="download"><div class="wrap"><div class="panel reveal">
+  <h2>Get your<br>desktop in <em>order</em></h2>
+  <div>
+    <h3>Windows 10 and 11</h3>
+    <p><a class="pill" href="https://github.com/projectssector/Nexux-DesKTop-releases/releases/latest/download/NexuxDesktop-Setup-0.6.0.exe">Download for Windows</a></p>
+    <p class="small">Version 0.6.0, 64-bit, 64 MB. No admin rights or .NET needed. The installer is not code-signed yet, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    <h3>Linux (beta)</h3>
+    <pre><code id="cmd">curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-DesKTop-releases/main/install.sh | sudo sh</code></pre>
+    <button type="button" id="copy">Copy command</button>
+    <p class="small">For Ubuntu, Mint, Kali, Debian, Arch and Fedora on x86_64, with X11 or XWayland. It has boxes, sorting, folder portals, plain-text notes and a tray icon. It has no widgets, search, drag and drop or private boxes, and does not hide your desktop's own icons. To remove it, add <code>-s -- --uninstall</code> after <code>sudo sh</code>.</p>
+  </div>
+</div></div></section>
 </main>
+
+<footer><a href="https://github.com/projectssector/Nexux-DesKTop-releases">Releases and problem reports</a></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// the statement lights up word by word as it scrolls past
+const p = document.getElementById('statement');
+[...p.childNodes].filter(n => n.nodeType === 3).forEach(n => n.replaceWith(...n.textContent.split(/(\s+)/).map(w => {
+  if (!w.trim()) return w;
+  const s = document.createElement('span'); s.textContent = w; return s;
+})));
+const words = p.querySelectorAll('span');
+const light = () => {
+  const r = p.getBoundingClientRect(), done = (innerHeight * .9 - r.top) / (r.height + innerHeight * .3);
+  words.forEach((w, i) => w.classList.toggle('on', i < done * words.length));
+};
+addEventListener('scroll', light, { passive: true });
+light();
+
+document.getElementById('copy').onclick = e =>
+  navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(() => e.target.textContent = 'Copied');
+</script>
 </body>
 </html>
