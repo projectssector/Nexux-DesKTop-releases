@@ -1,5 +1,5 @@
 #!/bin/sh
-# Nexux DesKTop for Linux (x86_64): Ubuntu, Mint, Kali, Debian, Arch, Fedora.
+# Nexux Desktop for Linux (x86_64): Ubuntu, Mint, Kali, Debian, Arch, Fedora.
 #   Install / update:  curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-DesKTop-releases/main/install.sh | sudo sh
 #   Remove:            curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-DesKTop-releases/main/install.sh | sudo sh -s -- --uninstall
 # DESTDIR=dir and NEXUX_TARBALL=file install a local build into a test folder (no root, no packages).
@@ -63,7 +63,7 @@ main() {
     cat >"$MENU" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Nexux DesKTop
+Name=Nexux Desktop
 Comment=Desktop boxes, notes and folder portals
 Exec=/opt/nexux-desktop/nexux-desktop
 Icon=nexux-desktop

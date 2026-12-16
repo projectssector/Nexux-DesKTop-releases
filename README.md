@@ -1,8 +1,8 @@
-# Nexux DesKTop
+# Nexux Desktop
 
 A free desktop organizer: see-through boxes that sort your desktop icons for you.
 
-![Nexux DesKTop](site/demo.gif)
+![Nexux Desktop](site/demo.gif)
 
 ## Windows 10 / 11
 
