@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexux DesKTop: free desktop organizer for Windows and Linux</title>
+<meta name="description" content="Organize desktop icons into see-through boxes that sort themselves. Sticky notes, folder portals and widgets. A free Fences alternative for Windows, with a Linux beta.">
+<link rel="canonical" href="https://nexux-desktop.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nexux DesKTop: free desktop organizer">
+<meta property="og:description" content="Desktop icons sorted into tidy boxes. Free for Windows, Linux beta.">
+<meta property="og:url" content="https://nexux-desktop.pages.dev/">
+<meta property="og:image" content="https://nexux-desktop.pages.dev/desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexux DesKTop","operatingSystem":"Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://nexux-desktop.pages.dev/desktop.png"}</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,"Segoe UI",sans-serif;background:#16171b;color:#e8eaed}
+main{max-width:960px;margin:0 auto;padding:40px 20px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+h2{margin:56px 0 12px}
+a{color:#a8c7fa}
+img{display:block;max-width:100%;height:auto;border-radius:12px;margin:24px 0}
+.button{display:inline-block;background:#a8c7fa;color:#062e6f;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none}
+pre{background:#23252b;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
+.small{color:#bdc1c6;font-size:15px}
+footer{margin-top:56px}
+</style>
+</head>
+<body>
+<main>
+<h1>Free desktop organizer for Windows and Linux</h1>
+<p>Nexux DesKTop puts your desktop icons into see-through boxes and sorts new files into them for you.</p>
+<p><a class="button" href="#download">Download free</a></p>
+<img src="demo.gif" width="960" height="540" alt="A new file sorting itself into a box, a box rolling up and down, and searching inside a box">
+
+<h2>Organize desktop icons into boxes</h2>
+<ul>
+<li><b>Sorts itself:</b> folders, programs, documents and media each get a box. You can drag anything where you want it.</li>
+<li><b>Roll up and search:</b> fold a box to its title bar, or filter its icons by name.</li>
+<li><b>Folder portals:</b> show any folder as a box on your desktop.</li>
+<li><b>Sticky notes:</b> keep them on the desktop or pinned above other windows.</li>
+<li><b>Windows extras:</b> clock and calendar widgets, private boxes behind a password, and double-click to hide everything.</li>
+</ul>
+<img src="desktop.png" width="1280" height="720" loading="lazy" alt="Nexux DesKTop boxes for folders, programs, documents and media, with a sticky note, calendar and clock">
+<img src="search.png" width="1280" height="720" loading="lazy" alt="Searching inside the Documents box">
+<p class="small">Pictures show the Windows version with sample files.</p>
+
+<h2 id="download">Download for Windows</h2>
+<p><a class="button" href="https://github.com/projectssector/Nexux-DesKTop-releases/releases/latest/download/NexuxDesktop-Setup-0.6.0.exe">Download for Windows (64 MB)</a></p>
+<p class="small">Version 0.6.0 for 64-bit Windows 10 and 11. No admin rights or .NET needed. The installer is not code-signed yet, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+
+<h2>Install on Linux (beta)</h2>
+<p>For Ubuntu, Mint, Kali, Debian, Arch and Fedora on x86_64. Paste into a terminal:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-DesKTop-releases/main/install.sh | sudo sh</code></pre>
+<p class="small">The Linux beta has boxes, sorting, folder portals, plain-text notes and a tray icon. It has no widgets, search, drag and drop or private boxes, and it does not hide your desktop's own icons. It needs X11 or XWayland. To remove it, add <code>-s -- --uninstall</code> after <code>sudo sh</code>.</p>
+
+<h2>Looking for a Fences alternative?</h2>
+<p>If you want Stardock Fences or iTop Easy Desktop style boxes without paying, Nexux DesKTop is a free option. Sorting only changes where icons are shown: your files stay where they are.</p>
+
+<footer class="small"><a href="https://github.com/projectssector/Nexux-DesKTop-releases">Releases and problem reports</a></footer>
+</main>
+</body>
+</html>

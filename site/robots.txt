@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nexux-desktop.pages.dev/sitemap.xml
