@@ -6,7 +6,7 @@ A free desktop organizer: see-through boxes that sort your desktop icons for you
 
 ## Windows 10 / 11
 
-[Download the setup file](https://github.com/projectssector/Nexux-DesKTop-releases/releases/latest/download/NexuxDesktop-Setup-0.7.0.exe).
+[Download the setup file](https://github.com/projectssector/Nexux-DesKTop-releases/releases/latest/download/NexuxDesktop-Setup-0.8.0.exe).
 It is not code-signed yet, so choose **More info > Run anyway** if Windows warns you.
 
 ## Linux (beta): Ubuntu, Mint, Kali, Debian, Arch, Fedora (x86_64)
